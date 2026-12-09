@@ -1,14 +1,16 @@
 services:
-  mobilehomerescue:
+  sumpandseptic:
     build:
       context: .
       dockerfile: Dockerfile
-    image: mobilehomerescue:latest
-    container_name: mobilehomerescue
+      args:
+        NEXT_PUBLIC_SITE_URL: https://sumpandseptic.com
+    image: sumpandseptic:latest
+    container_name: sumpandseptic
     restart: unless-stopped
     environment:
       NODE_ENV: production
-      NEXT_PUBLIC_SITE_URL: https://mobilehomerescue.com
+      NEXT_PUBLIC_SITE_URL: https://sumpandseptic.com
       PORT: 3000
       HOSTNAME: 0.0.0.0
     ports:
